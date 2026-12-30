@@ -926,98 +926,6 @@ section {
   transform: rotate(45deg);
 }
 
-/* Floating Hover Preview (compact square with curved edges) */
-#pv {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 190px;
-  height: 190px;
-  border-radius: 22px;
-  pointer-events: none;
-  z-index: 25;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px;
-  font: 500 14px "Figtree", sans-serif;
-  color: #141414;
-  opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.3s;
-  will-change: transform;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-}
-
-#pv.on {
-  opacity: 1;
-}
-
-/* Dialogue Box for Project Preview (compact square with curved edges for all projects) */
-#pv.is-dialogue {
-  width: 190px;
-  height: 190px;
-  min-height: 190px;
-  padding: 8px;
-  border-radius: 22px;
-  background: #ffffff;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-#pv.is-dialogue::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 24px;
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 9px solid #ffffff;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.12));
-}
-
-.dialogue-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.dialogue-inner img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  border-radius: 15px;
-}
-
-.dialogue-inner img[src*="carevo"],
-.dialogue-inner img[src*="blinkbuy"],
-.dialogue-inner img[src*="health"],
-.dialogue-inner img[src*="unavu"],
-.dialogue-inner img[src*="farmfresh"] {
-  object-fit: contain;
-  padding: 12px;
-}
-
-@media (hover: none) {
-  #pv {
-    display: none;
-  }
-}
-
 /* ==========================================================================
    Process Steps
    ========================================================================== */
@@ -1476,6 +1384,20 @@ section {
   transform: scale(1.02);
 }
 
+#cp-f1 h3 {
+  font-size: clamp(26px, 5.6vw, 76px);
+  line-height: 1.04;
+}
+
+#cp-f1 .hv.hv-img {
+  background: #000000;
+}
+
+#cp-f1 .hv.hv-img img {
+  object-fit: cover;
+  object-position: top center;
+}
+
 #cp-blinkbuy .hv.hv-img {
   background: #000000;
 }
@@ -1539,6 +1461,15 @@ section {
 .cg li b {
   color: var(--fg);
   font-weight: 500;
+}
+
+.cg code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88em;
+  background: var(--card);
+  color: var(--fg);
+  padding: 2px 6px;
+  border-radius: 5px;
 }
 
 .outcome-actions {

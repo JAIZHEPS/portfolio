@@ -87,35 +87,10 @@
   );
   up();
 
-  // Floating hover preview
-  var pv = d.getElementById("pv");
-  var x = 0;
-  var y = 0;
-  var tx = 0;
-  var ty = 0;
-  var run = false;
-
-  function loop() {
-    x += (tx - x) * 0.14;
-    y += (ty - y) * 0.14;
-    if (pv) {
-      pv.style.transform =
-        "translate(" +
-        x +
-        "px," +
-        y +
-        "px) scale(" +
-        (pv.classList.contains("on") ? 1 : 0.7) +
-        ") rotate(" +
-        (tx - x) * 0.05 +
-        "deg)";
-    }
-    if (run) requestAnimationFrame(loop);
-  }
-
   // Hash-based routing for case studies
-  var keys = ["wander", "blinkbuy", "carevo", "health", "unavu", "farmfresh"];
+  var keys = ["f1", "wander", "blinkbuy", "carevo", "health", "unavu", "farmfresh"];
   var names = [
+    "F1 Race Engineering Command Centre",
     "Wander India",
     "BlinkBuy",
     "Carevo",
@@ -141,9 +116,6 @@
         nx.href = "#" + keys[n];
         nx.textContent = names[n] + " \u2192";
       }
-      if (pv) {
-        pv.classList.remove("on");
-      }
       scrollTo({ top: 0, behavior: "instant" });
     } else {
       r.dataset.view = "home";
@@ -158,52 +130,6 @@
   addEventListener("hashchange", route);
   route();
 
-
-  // Row hover preview interactions
-  d.querySelectorAll(".row").forEach(function (row) {
-    row.addEventListener("mouseenter", function () {
-      if (pv) {
-        if (row.dataset.img) {
-          pv.classList.add("is-dialogue");
-          pv.style.background = "";
-          pv.innerHTML =
-            '<div class="dialogue-inner"><img src="' +
-            row.dataset.img +
-            '" alt="' +
-            (row.dataset.l || "Preview") +
-            '"></div>';
-        } else {
-          pv.classList.remove("is-dialogue");
-          pv.innerHTML = "";
-          pv.style.background = row.dataset.c;
-          pv.textContent = row.dataset.l;
-        }
-        pv.classList.add("on");
-      }
-      if (!run) {
-        run = true;
-        loop();
-      }
-    });
-
-    row.addEventListener("mouseleave", function () {
-      if (pv) {
-        pv.classList.remove("on");
-      }
-      setTimeout(function () {
-        if (pv && !pv.classList.contains("on")) {
-          run = false;
-          pv.classList.remove("is-dialogue");
-          pv.innerHTML = "";
-        }
-      }, 500);
-    });
-
-    row.addEventListener("mousemove", function (e) {
-      tx = e.clientX + 20;
-      ty = e.clientY - 200;
-    });
-  });
 
   // Toast notification helper
   var toastTimer = null;
