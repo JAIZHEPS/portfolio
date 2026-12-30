@@ -160,19 +160,7 @@ h2,
   display: block !important;
   width: 100%;
   max-width: 300px;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
-  animation: floatSnoopy 7s ease-in-out infinite;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.doodle-snoopy-wrap:active {
-  cursor: grabbing;
-}
-
-.doodle-snoopy-wrap:hover {
-  transform: scale(1.08) translateY(-6px) !important;
+  pointer-events: none;
 }
 
 .doodle-snoopy {
@@ -456,14 +444,7 @@ nav .w {
 
 .doodle-float {
   position: absolute;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.doodle-float:active {
-  cursor: grabbing;
+  pointer-events: none;
 }
 
 .doodle-img {
@@ -491,7 +472,6 @@ nav .w {
   top: 0%;
   right: 0%;
   width: clamp(170px, 20vw, 260px);
-  animation: floatPlane 7s ease-in-out infinite;
 }
 
 /* 2. Spiral Question Mark Doodle */
@@ -499,102 +479,6 @@ nav .w {
   bottom: 0%;
   left: 8%;
   width: clamp(110px, 13vw, 175px);
-  animation: floatSpiral 8.5s ease-in-out infinite 0.8s;
-}
-
-/* Floating Animations */
-@keyframes floatPlane {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  38% {
-    transform: translate3d(-10px, -24px, 0) rotate(-4deg);
-  }
-  72% {
-    transform: translate3d(8px, -12px, 0) rotate(3deg);
-  }
-}
-
-@keyframes floatSpiral {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  36% {
-    transform: translate3d(10px, -18px, 0) rotate(5deg);
-  }
-  74% {
-    transform: translate3d(-8px, -8px, 0) rotate(-3deg);
-  }
-}
-
-/* 3. Whale Shark Doodle (Contact Section) */
-@keyframes floatShark {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  32% {
-    transform: translate3d(-10px, -22px, 0) rotate(-3deg);
-  }
-  68% {
-    transform: translate3d(8px, -10px, 0) rotate(2.5deg);
-  }
-}
-
-/* 4. Humpback Whale with Moon Doodle (Contact Section) */
-@keyframes floatHumpback {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  36% {
-    transform: translate3d(8px, -24px, 0) rotate(3deg);
-  }
-  70% {
-    transform: translate3d(-8px, -8px, 0) rotate(-2deg);
-  }
-}
-
-/* 5. Jellyfish with Starfish Doodle (Contact Section) */
-@keyframes floatJellyfish {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  38% {
-    transform: translate3d(-6px, -20px, 0) rotate(-2deg);
-  }
-  72% {
-    transform: translate3d(6px, -12px, 0) rotate(2deg);
-  }
-}
-
-/* 6. Hanging Crescent Moon Doodle (Experience Section) */
-@keyframes hangMoon {
-  0% {
-    transform: rotate(-16deg) translateY(0);
-  }
-  50% {
-    transform: rotate(-10deg) translateY(6px);
-  }
-  100% {
-    transform: rotate(-16deg) translateY(0);
-  }
-}
-
-/* 7. Snoopy Typing at Computer Doodle (About Section) */
-@keyframes floatSnoopy {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  30% {
-    transform: translate3d(-4px, -12px, 0) rotate(-1.5deg);
-  }
-  70% {
-    transform: translate3d(4px, -6px, 0) rotate(1.5deg);
-  }
-}
-
-/* Subtle Interactive Hover Reaction */
-.doodle-float:hover {
-  transform: scale(1.08) translateY(-6px) !important;
 }
 
 .sub {
@@ -729,17 +613,7 @@ section {
   width: clamp(170px, 18vw, 215px);
   z-index: 1; /* Sits behind .pm (which is z-index: 2) */
   pointer-events: none;
-  will-change: transform;
-  animation: floatHalfBehind 7.5s ease-in-out infinite;
-}
-
-@keyframes floatHalfBehind {
-  0%, 100% {
-    transform: translate(0, 0) rotate(-4deg);
-  }
-  50% {
-    transform: translate(-6px, -12px) rotate(3deg);
-  }
+  transform: rotate(-4deg);
 }
 
 /* 3. The Picture Frame (Stationary, no actions on touch/hover, sits strictly in front of yellow star) */
@@ -834,31 +708,7 @@ section {
   right: clamp(10px, 3vw, 36px);
   width: clamp(105px, 11vw, 145px);
   z-index: 3;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
-  animation: floatStarPurple 8s ease-in-out infinite 0.6s;
-}
-
-.doodle-about-right:active {
-  cursor: grabbing;
-}
-
-.doodle-about-right:hover {
-  transform: scale(1.1) translateY(-6px) rotate(12deg) !important;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@keyframes floatStarPurple {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  45% {
-    transform: translate(8px, -15px) rotate(8deg);
-  }
-  80% {
-    transform: translate(-5px, -6px) rotate(-4deg);
-  }
+  pointer-events: none;
 }
 
 .star-doodle-img {
@@ -1008,20 +858,9 @@ section {
   position: relative;
   width: clamp(160px, 16vw, 220px);
   max-width: 100%;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
+  pointer-events: none;
   transform-origin: 35% 8%;
-  animation: hangMoon 6s ease-in-out infinite;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.doodle-hanging-moon:active {
-  cursor: grabbing;
-}
-
-.doodle-hanging-moon:hover {
-  transform: rotate(-6deg) scale(1.08) translateY(-4px) !important;
+  transform: rotate(-16deg);
 }
 
 .moon-doodle-img {
@@ -1590,20 +1429,8 @@ section {
   position: relative;
   width: clamp(160px, 14vw, 215px);
   max-width: 100%;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
-  animation: floatShark 8s ease-in-out infinite;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
   flex-shrink: 0;
-}
-
-.doodle-shark-wrap:active {
-  cursor: grabbing;
-}
-
-.doodle-shark-wrap:hover {
-  transform: scale(1.08) translateY(-6px) !important;
 }
 
 .doodle-shark {
@@ -1621,20 +1448,8 @@ section {
   position: relative;
   width: clamp(165px, 14.5vw, 225px);
   max-width: 100%;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
-  animation: floatHumpback 9s ease-in-out infinite 0.6s;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
   flex-shrink: 0;
-}
-
-.doodle-humpback-wrap:active {
-  cursor: grabbing;
-}
-
-.doodle-humpback-wrap:hover {
-  transform: scale(1.08) translateY(-6px) !important;
 }
 
 .doodle-humpback {
@@ -1652,20 +1467,8 @@ section {
   position: relative;
   width: clamp(170px, 15vw, 235px);
   max-width: 100%;
-  pointer-events: auto;
-  cursor: grab;
-  will-change: transform;
-  animation: floatJellyfish 7.5s ease-in-out infinite 1.2s;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
   flex-shrink: 0;
-}
-
-.doodle-jellyfish-wrap:active {
-  cursor: grabbing;
-}
-
-.doodle-jellyfish-wrap:hover {
-  transform: scale(1.08) translateY(-6px) !important;
 }
 
 .doodle-jellyfish {
@@ -2271,7 +2074,7 @@ footer .w {
   .doodle-hanging-moon {
     width: 76px;
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: none;
   }
 
   .exp-list .ex {
@@ -2453,19 +2256,19 @@ footer .w {
   .doodle-shark-wrap {
     width: clamp(75px, 23vw, 105px);
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: none;
   }
 
   .doodle-humpback-wrap {
     width: clamp(80px, 24.5vw, 112px);
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: none;
   }
 
   .doodle-jellyfish-wrap {
     width: clamp(85px, 25.5vw, 118px);
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: none;
   }
 
   /* Case Study Views */
